@@ -1,10 +1,15 @@
 """Serve the trained model: uvicorn api:app --reload"""
+import __main__
+
 import joblib
 import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-import train  # noqa: F401  (needed so joblib can resolve add_features)
+from train import add_features
+
+# The pipeline was pickled from `python train.py`, so add_features lives in __main__.
+__main__.add_features = add_features
 
 bundle = joblib.load("model.joblib")
 app = FastAPI(title="House Price Prediction API")
